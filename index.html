@@ -1,209 +1,214 @@
 <!doctype html>
+<!--
+  Adapted from AcadHomepage and Dou Hu's customization.
+  https://github.com/RayeRen/acad-homepage.github.io
+  https://github.com/hudou95/hudou95.github.io
+
+  The MIT License (MIT)
+
+  Copyright (c) 2022 Yi Ren
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Personal homepage and contact information for Yiang Chen.">
-  <meta name="theme-color" content="#f5f3eb">
-  <title>Yiang Chen</title>
+  <link rel="canonical" href="https://1terable.github.io/">
+  <title>Yiang Chen - Homepage</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5f3eb;
-      --ink: #202f28;
-      --muted: #526258;
-      --line: #cbd0c3;
-      --serif: Georgia, 'Times New Roman', serif;
-      --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --text-color: #30363a;
+      --muted-color: #565f65;
+      --link-color: #174477;
+      --border-color: #e3e7ea;
+      --page-width: 80rem;
+      --gutter: clamp(1rem, 3vw, 2.5rem);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.55 var(--sans);
+      background: #fff;
+      color: var(--text-color);
+      font: 1rem/1.55 'Trebuchet MS', Helvetica, sans-serif;
     }
 
-    .page {
-      width: min(100% - clamp(2.5rem, 10vw, 9rem), 72rem);
-      margin-inline: auto;
-    }
+    a { color: var(--link-color); }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
     .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .masthead__inner-wrap, #main {
+      width: min(100%, var(--page-width));
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .masthead__menu {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 5.75rem;
-      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+      gap: 0 clamp(1rem, 4vw, 3rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .wordmark {
-      display: flex;
-      align-items: center;
-      gap: .8rem;
-      color: var(--muted);
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .11em;
-      text-transform: uppercase;
-    }
-
-    .wordmark::before {
-      width: .65rem;
-      height: .65rem;
-      background: #617860;
-      content: '';
-      transform: rotate(45deg);
-    }
-
-    a { color: inherit; }
-
-    a:focus-visible {
-      outline: 2px solid #536d54;
-      outline-offset: 5px;
-    }
-
-    .masthead nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(.9rem, 3vw, 2rem);
-    }
-
-    .masthead a {
-      padding-block: .65rem;
-      font-size: .92rem;
-      font-weight: 600;
+    .masthead__menu a {
+      display: block;
+      padding-block: .95rem;
+      color: var(--muted-color);
       text-decoration: none;
     }
 
-    .masthead a:hover { text-decoration: underline; }
+    .masthead__menu a:hover { color: var(--link-color); text-decoration: underline; }
+    .masthead__menu-home-item { font-weight: 700; }
 
-    .hero {
+    #main {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+      padding-block: clamp(1.75rem, 4vw, 3rem) 4rem;
+    }
+
+    #about-me, #contact { scroll-margin-top: 5rem; }
+
+    .profile_box {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: center;
-      gap: clamp(1.5rem, 5vw, 5rem);
-      padding-block: clamp(2.75rem, 7vw, 6rem);
+      gap: .85rem 1rem;
     }
 
-    h1 {
-      margin: 0;
-      font: 400 clamp(4rem, 9.1vw, 8.75rem)/.92 var(--serif);
-      letter-spacing: -.075em;
-    }
-
-    h1 span { display: block; }
-    h1 span:last-child { color: #4b6553; }
-
-    .monogram {
-      position: relative;
+    .author__avatar {
       display: grid;
+      width: clamp(4.5rem, 18vw, 6rem);
+      aspect-ratio: 1;
       place-items: center;
-      isolation: isolate;
-      overflow: hidden;
-      aspect-ratio: 1.12;
-      border: 1px solid #304a3e;
-      background:
-        radial-gradient(ellipse at 72% 15%, #4b6956 0%, transparent 68%),
-        #22392e;
-      color: #f2ead0;
+      background: #e9eff5;
+      color: #294761;
+      font: 400 clamp(1.65rem, 6vw, 2.4rem)/1 Georgia, serif;
     }
 
-    .monogram::before, .monogram::after {
-      position: absolute;
-      width: 105%;
-      aspect-ratio: 1.85;
-      border: 1px solid #c8d3ac6b;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1.15rem #dae4bc14, 0 0 0 2.3rem #dae4bc0d;
-      content: '';
-      z-index: -1;
-    }
-
-    .monogram::before { transform: rotate(-37deg); }
-    .monogram::after { transform: rotate(37deg); }
-
-    .monogram span {
-      padding-inline-end: .09em;
-      font: italic 400 clamp(4rem, 11vw, 10rem)/1 var(--serif);
-      letter-spacing: -.13em;
-    }
-
-    .contact {
-      display: grid;
-      grid-template-columns: minmax(7rem, .4fr) minmax(0, 1fr);
-      align-items: baseline;
-      gap: .5rem 1.5rem;
-      border-block: 1px solid var(--line);
-      padding-block: 1.7rem;
-      margin-bottom: 3rem;
-    }
-
-    .contact h2 {
+    .author__name {
       margin: 0;
-      font-size: .78rem;
-      font-weight: 650;
-      letter-spacing: .15em;
-      text-transform: uppercase;
+      font-size: 1.55rem;
+      line-height: 1.2;
     }
 
-    .contact a {
-      width: fit-content;
-      font: 400 clamp(1.05rem, 2.65vw, 1.9rem)/1.4 var(--serif);
-      overflow-wrap: anywhere;
-      text-decoration-color: #7e9183;
-      text-decoration-thickness: 1px;
-      text-underline-offset: .24em;
+    .author__urls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .3rem 1rem;
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
-    .contact a:hover { color: #41664f; }
-
-    .arrow {
-      display: inline-block;
-      margin-inline-start: .3em;
-      font-family: var(--sans);
-      font-size: .78em;
+    .author__urls a {
+      color: inherit;
+      font-size: .95rem;
+      text-decoration: none;
     }
 
-    @media (max-width: 42rem) {
-      .masthead { min-height: 4.5rem; }
-      .hero { grid-template-columns: 1fr; }
-      h1 { font-size: clamp(3.7rem, 12vw, 6rem); }
-      h1 span { display: inline; }
-      .monogram { aspect-ratio: 1.8; }
-      .monogram span { font-size: clamp(4.5rem, 18vw, 7.5rem); }
-      .contact { grid-template-columns: 1fr; }
+    .author__urls a:hover { text-decoration: underline; }
+
+    .page__content h2 {
+      margin: 0 0 1rem;
+      padding-bottom: .5rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 1.4rem;
+      line-height: 1.25;
     }
 
-    @media (max-width: 23rem) {
-      .wordmark { gap: .5rem; font-size: .67rem; }
-      h1 { font-size: clamp(3.2rem, 16vw, 3.7rem); }
+    .contact-details { margin: 0; }
+
+    .contact-details div {
+      display: grid;
+      grid-template-columns: minmax(4rem, 6rem) minmax(0, 1fr);
+      gap: .25rem 1rem;
+      align-items: baseline;
+      padding-block: .35rem;
+    }
+
+    .contact-details dt { font-weight: 700; }
+    .contact-details dd { margin: 0; overflow-wrap: anywhere; }
+
+    @media (min-width: 58rem) {
+      #main { grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr); gap: 2.5rem; }
+      .profile_box { display: block; }
+      .author__avatar { width: min(100%, 10.9rem); font-size: 3.5rem; }
+      .author__name { margin-block: .65rem .8rem; }
+      .author__urls { display: grid; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="masthead">
-      <span class="wordmark">Personal homepage</span>
+  <header class="masthead">
+    <div class="masthead__inner-wrap">
       <nav aria-label="Site">
-        <a href="https://github.com/1Terable">GitHub</a>
-        <a href="#contact">Contact</a>
+        <ul class="masthead__menu">
+          <li class="masthead__menu-home-item"><a href="#main">Homepage</a></li>
+          <li><a href="#about-me">About Me</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <div class="hero">
-        <h1><span>Yiang</span> <span>Chen</span></h1>
-        <div class="monogram" aria-hidden="true"><span>YC</span></div>
+  <main id="main">
+    <aside class="sidebar" id="about-me" aria-labelledby="author-name">
+      <div class="profile_box">
+        <div class="author__avatar" aria-hidden="true">YC</div>
+        <h1 class="author__name" id="author-name">Yiang Chen</h1>
+        <ul class="author__urls">
+          <li><a href="mailto:chenyang3@mail2.sysu.edu.cn">Email</a></li>
+          <li><a href="https://github.com/1Terable">GitHub</a></li>
+        </ul>
       </div>
+    </aside>
 
-      <section class="contact" id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Email</h2>
-        <a href="mailto:chenyang3@mail2.sysu.edu.cn">chenyang3@mail2.sysu.edu.cn<span class="arrow" aria-hidden="true">↗</span></a>
+    <article class="page">
+      <section class="page__content" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <dl class="contact-details">
+          <div>
+            <dt>Email</dt>
+            <dd><a href="mailto:chenyang3@mail2.sysu.edu.cn">chenyang3@mail2.sysu.edu.cn</a></dd>
+          </div>
+          <div>
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/1Terable">1Terable</a></dd>
+          </div>
+        </dl>
       </section>
-    </main>
-  </div>
+    </article>
+  </main>
 </body>
 </html>
